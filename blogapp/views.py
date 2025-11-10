@@ -3,9 +3,29 @@ from django.contrib.auth.decorators import login_required
 from django.views.generic import ListView, DetailView
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, authenticate, logout
-from .models import Post, Comment
+from .models import Post, Comment, Category
+from django.db.models import Q
 from .forms import PostForm, CommentForm, RegistrationForm
 
+
+class CategoryPostListView(ListView):
+    model = Post
+    template_name = 'category_posts.html'
+    context_object_name = 'posts'
+    paginate_by = 10
+
+    def get_queryset(self):
+        self.category = get_object_or_404(Category, slug=self.kwargs['slug'])
+        return Post.objects.filter(
+            category=self.category,
+            status='published'
+        ).order_by('-created_at')
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['category'] = self.category
+        return context
+    
 def register(request):
     if request.method == "POST":
         form = RegistrationForm(request.POST)
@@ -114,3 +134,20 @@ def delete_comment(request, pk):
     if comment.author == request.user:
         comment.delete()
     return redirect('post_detail', slug=post_slug)
+
+def search_posts(request):
+    query = request.GET.get('q')
+    if query:
+        posts = Post.objects.filter(
+            Q(title__icontains=query) |
+            Q(content__icontains=query),
+            status='published'
+        ).order_by('title')
+    else:
+        posts = Post.objects.filter(status='published').order_by('title')
+    
+    return render(request, 'search_results.html', {'posts': posts, 'query': query,})
+
+def search(request):
+
+    return render(request, 'search.html')

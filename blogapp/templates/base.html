@@ -5,25 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}My Blog{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=1">
 </head>
 <body>
-    <div>  
+    <div class="hero">  
         <div class="nav-bar">
-            <h1><a href="{% url 'post_list' %}">BlogAP</a></h1>
+            <h1 class="logo"><a href="{% url 'post_list' %}">Blogap</a></h1>
             <nav>
                 <ul>
-                    <li><a href="{% url 'post_list' %}">Home</a></li>
+                    <li class="nav-list"><a href="{% url 'search_page' %}"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></a></li>
+                    <li class="nav-list"><a href="{% url 'post_list' %}">Home</a></li>
                     
                     {% if user.is_authenticated %}
-                        <li><a href="{% url 'logout' %}">LogOut</a></li>
+                        <li class="nav-list"><a href="{% url 'logout' %}">LogOut</a></li>
                     {% else %}
-                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li class="nav-list" ><a href="{% url 'login' %}">Login</a></li>
                     {% endif %}
                 </ul>
             </nav>
         </div>
-    
+
         {% block content %}
         
         {% endblock %}
@@ -31,7 +32,7 @@
     </div>
     
     <footer>
-        <p>&copy; 2025 My Blog. All rights reserved.</p>
+        <p>&copy; 2025 BlogAp. All rights reserved.</p>
     </footer>
 </body>
 </html>

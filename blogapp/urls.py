@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import PostListView, PostDetailView
+from .views import PostListView, PostDetailView, CategoryPostListView
 
 urlpatterns = [
     path("register/", views.register, name="register"),
@@ -13,4 +13,7 @@ urlpatterns = [
     path('post/<slug:slug>/delete/', views.post_delete, name='post_delete'),
     path('post/<slug:slug>/comment/', views.add_comment, name='add_comment'),
     path('comment/<int:pk>/delete/', views.delete_comment, name='delete_comment'),
+    path('search/', views.search_posts, name='search'),
+    path('search_page/', views.search, name='search_page'),
+    path('category/<slug:slug>/', CategoryPostListView.as_view(), name='category_posts'),
 ]

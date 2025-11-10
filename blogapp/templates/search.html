@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="search-form">
+    <form action="{% url 'search' %}" method="get" class="search-form">
+        <input type="text" name="q" placeholder="Search posts..." value="{{ query|default:'' }}">
+        <button type="submit">Search</button>
+    </form>
+</div>
+{% endblock %}

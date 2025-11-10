@@ -1,11 +1,16 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1>Register Form</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <p>Already Have An Account? <a href="{% url 'login' %}">Login</a></p>
-        <button type="submit">Register</button>
-    </form>
+    <div class="register-form">
+        <div class="register-content">
+            <h1 class="register-head">Register</h1>
+            <form method="POST" class="register">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <p>Already Have An Account? <a href="{% url 'login' %}">Login</a></p>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
 {% endblock %}
